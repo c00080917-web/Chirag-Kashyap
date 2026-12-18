@@ -1,0 +1,6 @@
+{
+  "name": "Los Santos",
+  "description": "Open-world GTA V style action-driving sandbox with 3 playable protagonists, story heists, 5-star police chases, weapon wheel, and GPS city map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

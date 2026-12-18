@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Los Santos</string>
+    <string name="title_los_santos">LOS SANTOS V</string>
+    <string name="subtitle_los_santos">OPEN WORLD SANDBOX &amp; HEISTS</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="auth_cloud_note">Sign in with Google to save your cash, unlocked weapons, and heist career in the cloud.</string>
+    <string name="loading_santos">LOADING LOS SANTOS...</string>
+    <string name="wasted_banner">WASTED</string>
+    <string name="busted_banner">BUSTED</string>
+    <string name="respawn_action">RESPAWN AT HOSPITAL</string>
+    <string name="bail_action">PAY BAIL &amp; RESPAWN</string>
+    <string name="open_map">Pause Map &amp; Missions</string>
+    <string name="open_phone">iFruit Phone</string>
+    <string name="switch_character">Switch Character</string>
+    <string name="weapon_wheel">Weapon Wheel</string>
+    <string name="enter_exit_vehicle">Enter or Exit Vehicle</string>
+    <string name="attack_shoot">Attack or Fire Weapon</string>
+    <string name="special_ability">Activate Special Ability</string>
+    <string name="sprint_action">Sprint</string>
+    <string name="gas_pedal">Accelerate</string>
+    <string name="brake_pedal">Brake or Reverse</string>
+    <string name="handbrake_drift">Handbrake Drift</string>
+    <string name="horn_siren">Horn or Police Siren</string>
+    <string name="radio_toggle">Next Radio Station</string>
+    <string name="close_overlay">Close</string>
+</resources>

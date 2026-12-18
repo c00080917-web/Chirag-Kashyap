@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "CareerProfile": {
+      "title": "CareerProfile",
+      "description": "Player career save state in Los Santos including active protagonist, cash, unlocked weapons, completed missions, and lifetime stats.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this career save."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name."
+        },
+        "activeCharacter": {
+          "type": "string",
+          "enum": ["MARCUS", "DARIUS", "CRAZ"],
+          "description": "Currently selected protagonist."
+        },
+        "cash": {
+          "type": "integer",
+          "description": "Current bank/pocket cash balance in dollars."
+        },
+        "completedMissions": {
+          "type": "array",
+          "description": "List of completed mission IDs."
+        },
+        "unlockedWeapons": {
+          "type": "array",
+          "description": "List of unlocked weapon IDs."
+        },
+        "ownedVehicleColor": {
+          "type": "string",
+          "description": "Saved custom LS Customs paint color key."
+        },
+        "totalArrests": {
+          "type": "integer",
+          "description": "Lifetime times busted by police."
+        },
+        "totalEliminations": {
+          "type": "integer",
+          "description": "Lifetime hostile/gang/police takedowns."
+        },
+        "highestWantedLevel": {
+          "type": "integer",
+          "description": "Highest wanted star rating survived or achieved (0-5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of career creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest cloud save (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "activeCharacter",
+        "cash",
+        "completedMissions",
+        "unlockedWeapons",
+        "ownedVehicleColor",
+        "totalArrests",
+        "totalEliminations",
+        "highestWantedLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HeistLog": {
+      "title": "HeistLog",
+      "description": "Immutable record of a completed story mission or heist with payout and medal rating.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this heist log."
+        },
+        "missionId": {
+          "type": "string",
+          "description": "Mission identifier."
+        },
+        "missionTitle": {
+          "type": "string",
+          "description": "Mission display title."
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["MARCUS", "DARIUS", "CRAZ"],
+          "description": "Protagonist used to complete the mission."
+        },
+        "payout": {
+          "type": "integer",
+          "description": "Cash payout awarded."
+        },
+        "rating": {
+          "type": "string",
+          "enum": ["GOLD", "SILVER", "BRONZE"],
+          "description": "Mission completion medal."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of completion (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "missionId",
+        "missionTitle",
+        "characterId",
+        "payout",
+        "rating",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CareerProfile" },
+      "description": "Per-user Los Santos career save profile."
+    },
+    "/users/{userId}/heistLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HeistLog" },
+      "description": "Per-user immutable mission and heist completion history."
+    }
+  }
+}
